@@ -31,7 +31,7 @@ SQLite WAL database + upload directory
 ## Local setup
 
 ```powershell
-cd D:\DBERT\modular-task-manager
+cd D:\DBERT\TaskFlow-Enterprise-SaaS-Task-Workflow-Management-Portal
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
