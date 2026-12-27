@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign in | TaskFlow - Enterprise SaaS Task &amp; Workflow Management Portal{% endblock %}
+{% block body %}
+<main id="main" class="auth-layout">
+  <section class="auth-card" aria-labelledby="auth-heading">
+    <p class="brand">TASKFLOW</p>
+    <h1 id="auth-heading">Welcome back</h1>
+    <p class="muted">Manage work across your team.</p>
+    <div class="tabs" role="tablist" aria-label="Authentication mode">
+      <button class="tab active" type="button" data-mode="login" role="tab">Sign in</button>
+      <button class="tab" type="button" data-mode="register" role="tab">Create account</button>
+    </div>
+    <form id="auth-form">
+      <div class="field" id="name-field" hidden>
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" required>
+      </div>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button class="primary" type="submit">Continue</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

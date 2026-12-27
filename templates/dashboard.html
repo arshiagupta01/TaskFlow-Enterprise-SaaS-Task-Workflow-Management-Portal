@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TaskFlow - Enterprise SaaS Task &amp; Workflow Management Portal{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <p class="brand">TASKFLOW</p>
+    <nav>
+      <button class="nav-item active" type="button">Tasks</button>
+      <button class="nav-item" type="button" id="archive-filter">Archive</button>
+    </nav>
+    <button class="nav-item logout" type="button" id="logout">Sign out</button>
+  </aside>
+  <main id="main" class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Tasks</h1>
+      </div>
+      <button class="primary" type="button" id="new-task">+ New task</button>
+    </header>
+    <section class="filters" aria-label="Task filters">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="status-filter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option>Backlog</option><option>In Progress</option><option>In Review</option><option>Completed</option>
+      </select>
+      <select id="priority-filter" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
+      </select>
+      <input id="date-from" type="date" aria-label="Deadline from">
+      <input id="date-to" type="date" aria-label="Deadline to">
+    </section>
+    <section id="task-list" class="task-list" aria-live="polite"></section>
+  </main>
+</div>
+<dialog id="task-dialog">
+  <form id="task-form" method="dialog">
+    <div class="dialog-head"><h2 id="dialog-title">Create task</h2><button type="button" id="close-dialog" aria-label="Close">×</button></div>
+    <input type="hidden" id="task-id">
+    <div class="field"><label for="task-title">Title</label><input id="task-title" required></div>
+    <div class="field"><label for="task-description">Description</label><textarea id="task-description" rows="4"></textarea></div>
+    <div class="form-grid">
+      <div class="field"><label for="task-status">Status</label><select id="task-status"><option>Backlog</option><option>In Progress</option><option>In Review</option><option>Completed</option></select></div>
+      <div class="field"><label for="task-priority">Priority</label><select id="task-priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+    </div>
+    <div class="field"><label for="task-deadline">Deadline</label><input id="task-deadline" type="date"></div>
+    <div id="attachment-section" hidden>
+      <label for="attachment-file">Attachment</label>
+      <input id="attachment-file" type="file" accept=".png,.jpg,.jpeg,.pdf,.txt">
+      <button type="button" class="secondary" id="upload-attachment">Upload</button>
+      <div id="attachments"></div>
+    </div>
+    <p id="task-error" class="error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="danger" id="archive-task">Archive</button>
+      <button type="submit" class="primary">Save task</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
